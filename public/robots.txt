@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://richtemple.net/sitemap.xml

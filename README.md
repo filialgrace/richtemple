@@ -1,73 +1,119 @@
-# React + TypeScript + Vite
+# 瑞祺佛堂 Enrichment Temple Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, bilingual static website for Enrichment Temple (瑞祺佛堂) built with React, TypeScript, Tailwind CSS, and deployed on GitHub Pages.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🌐 **Bilingual Support**: Traditional Chinese (繁體中文) and English
+- 🎨 **Modern Design**: Responsive, accessible, and beautiful
+- ⚡ **Fast Performance**: Built with Vite for optimal performance
+- 🎭 **Smooth Animations**: Parallax scrolling effects with Framer Motion
+- ♿ **Accessible**: WCAG AA compliant with keyboard navigation
+- 📱 **Mobile-First**: Fully responsive design for all devices
+- 🔍 **SEO Optimized**: Meta tags, Open Graph, structured data, and sitemap
+- 📊 **Analytics**: Google Analytics integration
+- 🍪 **Cookie Consent**: GDPR/CCPA compliant cookie banner
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 19 with TypeScript
+- **Build Tool**: Vite
+- **Routing**: React Router
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Internationalization**: react-i18next
+- **Deployment**: GitHub Pages
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js 20 or higher
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd richtemple
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+The site will be available at `http://localhost:5173`
+
+### Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Deployment to GitHub Pages
+
+### 1. Enable GitHub Pages
+
+- Go to your repository settings
+- Navigate to "Pages" section
+- Under "Source", select "GitHub Actions"
+
+### 2. Configure Custom Domain
+
+In repository settings > Pages, add: `richtemple.net`
+
+### 3. DNS Configuration
+
+Add these DNS records at your domain provider:
+
+**A Records** (for apex domain):
+```
+Type: A, Name: @, Value: 185.199.108.153
+Type: A, Name: @, Value: 185.199.109.153
+Type: A, Name: @, Value: 185.199.110.153
+Type: A, Name: @, Value: 185.199.111.153
+```
+
+**CNAME Record** (for www):
+```
+Type: CNAME, Name: www, Value: <yourusername>.github.io
+```
+
+### 4. Push to Deploy
+
+```bash
+git add .
+git commit -m "Deploy website"
+git push origin main
+```
+
+The GitHub Actions workflow will automatically build and deploy.
+
+## Customization
+
+### Adding Images
+
+1. Place images in `public/` folder
+2. Update `Home.tsx` to use your images
+
+### Updating Content
+
+- **Translations**: Edit `src/i18n.ts`
+- **Styles**: Modify `tailwind.config.js`
+- **Pages**: Update files in `src/pages/`
+
+## License
+
+© 2022 Enrichment Temple. All rights reserved.
+
+## Contact
+
+Website: https://richtemple.net
